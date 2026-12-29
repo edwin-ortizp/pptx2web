@@ -122,9 +122,20 @@ def _search_text(slide) -> str:
     return " ".join(" ".join(c.split()) for c in chunks if c.strip())
 
 
+def _safe_shape_type(shape):
+    """shape.shape_type, o None si python-pptx no lo reconoce.
+
+    Los graphicFrame que no son gráfico/tabla/OLE (p. ej. SmartArt) lanzan
+    NotImplementedError; no debe tumbar la carga de toda la presentación."""
+    try:
+        return shape.shape_type
+    except NotImplementedError:
+        return None
+
+
 def _shape_text(shape) -> list[str]:
     chunks: list[str] = []
-    if shape.shape_type == MSO_SHAPE_TYPE.GROUP:
+    if _safe_shape_type(shape) == MSO_SHAPE_TYPE.GROUP:
         for sub in shape.shapes:
             chunks.extend(_shape_text(sub))
         return chunks
@@ -283,7 +294,7 @@ def _link_items(
 ) -> list[LinkItem]:
     items: list[LinkItem] = []
     for shape in slide.shapes:
-        if shape.shape_type == MSO_SHAPE_TYPE.GROUP:
+        if _safe_shape_type(shape) == MSO_SHAPE_TYPE.GROUP:
             # Las coordenadas de los hijos son locales al grupo: si algún
             # descendiente tiene link, el hotspot es el bbox del grupo entero
             # (aproximación documentada).
@@ -330,7 +341,7 @@ def slide_index_of(slide, id_to_index: dict) -> int:
 def _collect_group_links(group, slide, id_to_index, part_to_index, warnings):
     found = []
     for sub in group.shapes:
-        if sub.shape_type == MSO_SHAPE_TYPE.GROUP:
+        if _safe_shape_type(sub) == MSO_SHAPE_TYPE.GROUP:
             found.extend(_collect_group_links(sub, slide, id_to_index,
                                               part_to_index, warnings))
         else:
@@ -414,7 +425,7 @@ def _shape_rect(shape, slide_w_emu: int, slide_h_emu: int) -> Rect | None:
 def _media_items(slide, slide_w_emu: int, slide_h_emu: int) -> list[MediaItem]:
     items: list[MediaItem] = []
     for shape in slide.shapes:
-        if shape.shape_type != MSO_SHAPE_TYPE.MEDIA:
+        if _safe_shape_type(shape) != MSO_SHAPE_TYPE.MEDIA:
             continue
         kind = _media_kind(shape)
         if kind is None:
