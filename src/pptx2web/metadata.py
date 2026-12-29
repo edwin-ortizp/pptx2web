@@ -102,14 +102,26 @@ def _first_line(text: str, max_len: int = 120) -> str:
     return line[:max_len]
 
 
-def _notes_html(slide) -> str | None:
+def _notes_paragraphs(slide) -> list[str]:
     if not slide.has_notes_slide:
-        return None
+        return []
     tf = slide.notes_slide.notes_text_frame
     if tf is None:
-        return None
+        return []
     paragraphs = [p.text.strip() for p in tf.paragraphs]
-    paragraphs = [p for p in paragraphs if p and not _ACTIVITY_RE.match(p)]
+    return [p for p in paragraphs if p and not is_activity_line(p)]
+
+
+def visible_notes(slide) -> list[str]:
+    """Párrafos de notas que se publican: sin actividades y vacío si es un quiz."""
+    text = _notes_text(slide)
+    if text and text.lstrip().lower().startswith("[quiz]") and _parse_quiz(text)[0]:
+        return []
+    return _notes_paragraphs(slide)
+
+
+def _notes_html(slide) -> str | None:
+    paragraphs = _notes_paragraphs(slide)
     if not paragraphs:
         return None
     return "".join(f"<p>{html.escape(p)}</p>" for p in paragraphs)
@@ -201,6 +213,10 @@ def _notes_text(slide) -> str | None:
 _ACTIVITY_RE = re.compile(
     r"^\[\s*actividad\s*:\s*([^\]|]+?)\s*(?:\|\s*([^\]]*?)\s*)?\]$", re.IGNORECASE
 )
+
+
+def is_activity_line(line: str) -> bool:
+    return _ACTIVITY_RE.match(line.strip()) is not None
 
 
 def normalize_alias(raw: str) -> str:

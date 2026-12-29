@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pptx2web"
-version = "2026.10.09"
+version = "2026.12.29"
 description = "Publicador local de PowerPoint a experiencia web (Windows, COM)"
 requires-python = ">=3.11"
 dependencies = [
@@ -29,6 +29,7 @@ pptx2web = ["player/*", "gui/assets/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+python_files = ["test_*.py", "test-*.py"]
 markers = [
     "com: tests que requieren PowerPoint instalado (no corren en CI)",
 ]

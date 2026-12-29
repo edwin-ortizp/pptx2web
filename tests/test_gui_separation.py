@@ -49,11 +49,11 @@ def test_top_level_export_files_are_expected(deck_path: Path, tmp_path: Path, fa
     out = tmp_path / "salida"
     pipeline.convert(pptx_path=deck_path, out_dir=out)
     top = {p.name for p in out.iterdir() if p.is_file()}
-    # exactamente: index.html, manifest.json, config.json, player.<hash>.js/css
+    # exactamente: index.html, manifest.json, config.json, content.md, player.<hash>.js/css
     assert "index.html" in top and "manifest.json" in top and "config.json" in top
     assert sum(n.startswith("player.") and n.endswith(".js") for n in top) == 1
     assert sum(n.startswith("player.") and n.endswith(".css") for n in top) == 1
     # nada inesperado en la raíz (solo los conocidos)
-    allowed = {"index.html", "manifest.json", "config.json"}
+    allowed = {"index.html", "manifest.json", "config.json", "content.md"}
     extras = {n for n in top if n not in allowed and not n.startswith("player.")}
     assert not extras, f"archivos inesperados en la raíz del export: {extras}"

@@ -1,0 +1,315 @@
+{
+  "version": 1,
+  "change": "CHG-2026-12-29-EXPORT-CONTENT-MD-qd",
+  "approximate": true,
+  "lanes": [
+    {
+      "id": "persona",
+      "label": "Persona",
+      "responsibility": "Decide y aprueba",
+      "participation": "participa",
+      "reason": null,
+      "ms": 0
+    },
+    {
+      "id": "team",
+      "label": "Team",
+      "responsibility": "Coordina el cambio",
+      "participation": "participa",
+      "reason": null,
+      "ms": 0
+    },
+    {
+      "id": "product-manager",
+      "label": "Producto",
+      "responsibility": "Define alcance y valor",
+      "participation": "sin registro",
+      "reason": null,
+      "ms": null
+    },
+    {
+      "id": "ux-designer",
+      "label": "UX",
+      "responsibility": "Diseña la experiencia",
+      "participation": "no aplica",
+      "reason": "no cambia ninguna interfaz; solo se agrega un archivo a la salida.",
+      "ms": null
+    },
+    {
+      "id": "ui-designer",
+      "label": "UI",
+      "responsibility": "Diseña la interfaz",
+      "participation": "no aplica",
+      "reason": "no cambia ninguna interfaz.",
+      "ms": null
+    },
+    {
+      "id": "ux-writer",
+      "label": "Escritura",
+      "responsibility": "Define los textos",
+      "participation": "no aplica",
+      "reason": "los textos fijos (`(sin título)`, `_(sin texto)_`, `> **Notas:**`) vienen del formato de referencia del usuario.",
+      "ms": null
+    },
+    {
+      "id": "software-architect",
+      "label": "Arquitectura",
+      "responsibility": "Diseña la solución técnica",
+      "participation": "sin registro",
+      "reason": null,
+      "ms": null
+    },
+    {
+      "id": "developer",
+      "label": "Developer",
+      "responsibility": "Implementa",
+      "participation": "participa",
+      "reason": null,
+      "ms": 530
+    },
+    {
+      "id": "qa-tester",
+      "label": "QA",
+      "responsibility": "Verifica",
+      "participation": "participa",
+      "reason": null,
+      "ms": 172
+    },
+    {
+      "id": "tech-writer",
+      "label": "Documentación",
+      "responsibility": "Actualiza la documentación",
+      "participation": "sin registro",
+      "reason": null,
+      "ms": null
+    }
+  ],
+  "blocks": [
+    {
+      "id": "1e64fd96220ff542ab3eae68",
+      "lane": "persona",
+      "kind": "compuerta",
+      "label": "Compuerta 2",
+      "state": "Terminada",
+      "start": "2026-12-29T18:23:00.000Z",
+      "end": "2026-12-29T18:23:00.000Z",
+      "ms": 0,
+      "session": null,
+      "tool": null,
+      "source": "comprobado",
+      "deliverables": [
+        "§9"
+      ]
+    },
+    {
+      "id": "684edd3d2f0ea8a4c05b9de6",
+      "lane": "team",
+      "kind": "sesion",
+      "label": "Sesión",
+      "state": "En curso",
+      "start": "2026-12-29T18:23:35.592Z",
+      "end": null,
+      "ms": null,
+      "session": "a835381b-df65-45c9-8029-e7443d0439d0",
+      "tool": "claude-code",
+      "source": "comprobado",
+      "deliverables": []
+    },
+    {
+      "id": "306dc0f16df2d5787cf6d74a",
+      "lane": "developer",
+      "kind": "tarea",
+      "label": "T1 · La exportación genera content.md con encabezado, secciones, párrafos y notas",
+      "state": "Terminada",
+      "start": "2026-12-29T18:28:10.891Z",
+      "end": "2026-12-29T18:28:11.015Z",
+      "ms": 124,
+      "session": "5a888664-15bc-45e8-abd2-ef7b8623e985",
+      "tool": "Claude Code",
+      "source": "reportado",
+      "deliverables": [
+        "§7 T1",
+        "CHG-2026-12-29-EXPORT-CONTENT-MD-qd §8"
+      ]
+    },
+    {
+      "id": "2e048babc367f87dfafe5ec5",
+      "lane": "developer",
+      "kind": "tarea",
+      "label": "T2 · Las viñetas y tablas conservan su estructura",
+      "state": "Terminada",
+      "start": "2026-12-29T18:28:11.202Z",
+      "end": "2026-12-29T18:28:11.352Z",
+      "ms": 150,
+      "session": "5a888664-15bc-45e8-abd2-ef7b8623e985",
+      "tool": "Claude Code",
+      "source": "reportado",
+      "deliverables": [
+        "§7 T2",
+        "CHG-2026-12-29-EXPORT-CONTENT-MD-qd §8"
+      ]
+    },
+    {
+      "id": "b517f119f383b6dd4b21916a",
+      "lane": "developer",
+      "kind": "tarea",
+      "label": "T3 · Aparece el texto de SmartArt, gráficas e imágenes",
+      "state": "Terminada",
+      "start": "2026-12-29T18:28:11.496Z",
+      "end": "2026-12-29T18:28:11.625Z",
+      "ms": 129,
+      "session": "5a888664-15bc-45e8-abd2-ef7b8623e985",
+      "tool": "Claude Code",
+      "source": "reportado",
+      "deliverables": [
+        "§7 T3",
+        "CHG-2026-12-29-EXPORT-CONTENT-MD-qd §8"
+      ]
+    },
+    {
+      "id": "61f7aa84131d71108af0b140",
+      "lane": "developer",
+      "kind": "tarea",
+      "label": "T4 · El README explica content.md",
+      "state": "Terminada",
+      "start": "2026-12-29T18:28:11.777Z",
+      "end": "2026-12-29T18:28:11.904Z",
+      "ms": 127,
+      "session": "5a888664-15bc-45e8-abd2-ef7b8623e985",
+      "tool": "Claude Code",
+      "source": "reportado",
+      "deliverables": [
+        "§7 T4",
+        "CHG-2026-12-29-EXPORT-CONTENT-MD-qd §8"
+      ]
+    },
+    {
+      "id": "ab14aade0f9500452ff98bf7",
+      "lane": "team",
+      "kind": "cli",
+      "label": "Pruebas",
+      "state": "Terminada",
+      "start": "2026-12-29T18:28:12.181Z",
+      "end": "2026-12-29T18:28:12.181Z",
+      "ms": 0,
+      "session": null,
+      "tool": null,
+      "source": "comprobado",
+      "deliverables": [
+        "§8"
+      ]
+    },
+    {
+      "id": "588d4998a06502f6ccd720a2",
+      "lane": "qa-tester",
+      "kind": "tarea",
+      "label": "T5 · Verificar los criterios de aceptación con una exportación real",
+      "state": "Terminada",
+      "start": "2026-12-29T18:28:35.073Z",
+      "end": "2026-12-29T18:28:35.245Z",
+      "ms": 172,
+      "session": "42196b1c-6126-4909-84bc-595b93e6e3e8",
+      "tool": "Claude Code",
+      "source": "reportado",
+      "deliverables": [
+        "§7 T5",
+        "CHG-2026-12-29-EXPORT-CONTENT-MD-qd §8"
+      ]
+    },
+    {
+      "id": "3fb130939a30aeaed5ebd2be",
+      "lane": "team",
+      "kind": "cli",
+      "label": "Pruebas",
+      "state": "Terminada",
+      "start": "2026-12-29T18:44:57.640Z",
+      "end": "2026-12-29T18:44:57.640Z",
+      "ms": 0,
+      "session": null,
+      "tool": null,
+      "source": "comprobado",
+      "deliverables": [
+        "§8"
+      ]
+    },
+    {
+      "id": "84e76dd3bb27264ab4a93726",
+      "lane": "persona",
+      "kind": "compuerta",
+      "label": "Compuerta 3",
+      "state": "Terminada",
+      "start": "2026-12-29T18:45:00.000Z",
+      "end": "2026-12-29T18:45:00.000Z",
+      "ms": 0,
+      "session": null,
+      "tool": null,
+      "source": "comprobado",
+      "deliverables": [
+        "§9"
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "stage": "Especificación",
+      "start": "2026-12-29",
+      "end": "2026-12-29T18:23:00.000Z",
+      "waitingFor": null
+    },
+    {
+      "stage": "Aprobación",
+      "start": "2026-12-29T18:23:00.000Z",
+      "end": "2026-12-29T18:23:00.000Z",
+      "waitingFor": null
+    },
+    {
+      "stage": "Implementación",
+      "start": "2026-12-29T18:23:00.000Z",
+      "end": "2026-12-29T18:28:00.000Z",
+      "waitingFor": null
+    },
+    {
+      "stage": "Verificación",
+      "start": "2026-12-29T18:28:00.000Z",
+      "end": "2026-12-29T18:44:00.000Z",
+      "waitingFor": null
+    },
+    {
+      "stage": "Implementación",
+      "start": "2026-12-29T18:44:00.000Z",
+      "end": "2026-12-29T18:45:00.000Z",
+      "waitingFor": null
+    },
+    {
+      "stage": "Verificación",
+      "start": "2026-12-29T18:45:00.000Z",
+      "end": "2026-12-29T18:45:00.000Z",
+      "waitingFor": null
+    },
+    {
+      "stage": "Cierre",
+      "start": "2026-12-29T18:45:00.000Z",
+      "end": null,
+      "waitingFor": null
+    }
+  ],
+  "handoffs": [
+    {
+      "from": "1e64fd96220ff542ab3eae68",
+      "to": "306dc0f16df2d5787cf6d74a",
+      "at": "2026-12-29T18:28:10.891Z"
+    },
+    {
+      "from": "61f7aa84131d71108af0b140",
+      "to": "588d4998a06502f6ccd720a2",
+      "at": "2026-12-29T18:28:35.073Z"
+    },
+    {
+      "from": "588d4998a06502f6ccd720a2",
+      "to": "84e76dd3bb27264ab4a93726",
+      "at": "2026-12-29T18:45:00.000Z"
+    }
+  ],
+  "decisions": [],
+  "alerts": []
+}

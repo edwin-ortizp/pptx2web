@@ -200,7 +200,7 @@ def test_conversion_snapshot_and_busy_requests(session, monkeypatch):
     def fake_convert(**kwargs):
         received.append(kwargs)
         return SimpleNamespace(out_dir=session, index_path=session / 'index.html', slide_count=20,
-                               image_bytes=1, media_count=0, build_id='test', warnings=[])
+                               image_bytes=1, media_count=0, build_id='test', warnings=[], activities=[])
     monkeypatch.setattr(app.pipeline, 'convert', fake_convert)
     events = []
     monkeypatch.setattr(api, '_emit', lambda event, payload: events.append(event))

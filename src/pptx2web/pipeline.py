@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Callable
 
 from . import config as config_mod
-from . import images, media, metadata, packager
+from . import content, images, media, metadata, packager
 from .renderer import render_slides
 from .validate import ValidationError, validate_input
 
@@ -115,6 +115,8 @@ def convert(
         warnings.extend(config_mod.activity_warnings(activity_rows))
 
         emit("package")
+        # antes de package(): así content.md también entra en el ZIP
+        warnings.extend(content.write(pptx_path, out_dir))
         slide_px = (rendered[0].width_px, rendered[0].height_px)
         manifest = packager.build_manifest(deck, assets, slide_px)
         index_path = packager.package(

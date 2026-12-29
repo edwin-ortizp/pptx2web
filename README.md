@@ -342,6 +342,14 @@ sube la carpeta tal cual.
 El `buildId` (visible en `manifest.json` y como comentario al inicio del HTML)
 identifica qué versión está sirviendo el navegador.
 
+### `content.md`: el texto de la presentación
+
+Cada exportación deja en la raíz un `content.md` con el texto de cada diapositiva
+en Markdown (viñetas, tablas, SmartArt, gráficas, texto alternativo y notas), para
+revisarlo sin abrir el editable. El player no lo usa. `_(sin texto)_` marca las
+diapositivas con menos de 8 palabras propias. Las notas del orador
+que incluye son las mismas que ya muestra el player.
+
 ## Desarrollo
 
 ```powershell
